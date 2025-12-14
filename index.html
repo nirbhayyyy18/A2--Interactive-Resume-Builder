@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Resume Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Interactive Resume Builder</h1>
+  <div class="progress-bar">
+    <div id="progress"></div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="form-section">
+    <h2>Enter Your Details</h2>
+
+    <form id="resumeForm">
+
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address">
+      <input type="tel" id="phone" placeholder="Phone Number">
+      <textarea id="summary" placeholder="Profile Summary"></textarea>
+
+      <h3>Education</h3>
+      <div id="educationContainer"></div>
+      <button type="button" class="add-btn" onclick="addEducation()">+ Add Education</button>
+
+      <h3>Skills</h3>
+
+      <div class="skills-section">
+
+        <div class="skill-group">
+          <h4>Frontend</h4>
+          <label><input type="checkbox" value="HTML"><span>HTML</span></label>
+          <label><input type="checkbox" value="CSS"><span>CSS</span></label>
+          <label><input type="checkbox" value="JavaScript"><span>JavaScript</span></label>
+          <label><input type="checkbox" value="React"><span>React</span></label>
+          <label><input type="checkbox" value="Bootstrap"><span>Bootstrap</span></label>
+          <label><input type="checkbox" value="Tailwind CSS"><span>Tailwind CSS</span></label>
+        </div>
+
+        <div class="skill-group">
+          <h4>Backend</h4>
+          <label><input type="checkbox" value="Node.js"><span>Node.js</span></label>
+          <label><input type="checkbox" value="Express.js"><span>Express.js</span></label>
+          <label><input type="checkbox" value="Java"><span>Java</span></label>
+          <label><input type="checkbox" value="Python"><span>Python</span></label>
+          <label><input type="checkbox" value="PHP"><span>PHP</span></label>
+        </div>
+
+        <div class="skill-group">
+          <h4>Programming Languages</h4>
+          <label><input type="checkbox" value="C"><span>C</span></label>
+          <label><input type="checkbox" value="C++"><span>C++</span></label>
+          <label><input type="checkbox" value="Java"><span>Java</span></label>
+          <label><input type="checkbox" value="Python"><span>Python</span></label>
+          <label><input type="checkbox" value="JavaScript"><span>JavaScript</span></label>
+        </div>
+
+        <div class="skill-group">
+          <h4>Databases</h4>
+          <label><input type="checkbox" value="MySQL"><span>MySQL</span></label>
+          <label><input type="checkbox" value="MongoDB"><span>MongoDB</span></label>
+          <label><input type="checkbox" value="PostgreSQL"><span>PostgreSQL</span></label>
+          <label><input type="checkbox" value="SQLite"><span>SQLite</span></label>
+        </div>
+
+        <div class="skill-group">
+          <h4>Tools</h4>
+          <label><input type="checkbox" value="Git"><span>Git</span></label>
+          <label><input type="checkbox" value="GitHub"><span>GitHub</span></label>
+          <label><input type="checkbox" value="Docker"><span>Docker</span></label>
+          <label><input type="checkbox" value="Postman"><span>Postman</span></label>
+          <label><input type="checkbox" value="Linux"><span>Linux</span></label>
+        </div>
+
+        <div class="skill-group">
+          <h4>Core Concepts</h4>
+          <label><input type="checkbox" value="DSA"><span>DSA</span></label>
+          <label><input type="checkbox" value="OOP"><span>OOP</span></label>
+          <label><input type="checkbox" value="DBMS"><span>DBMS</span></label>
+          <label><input type="checkbox" value="Operating Systems"><span>OS</span></label>
+          <label><input type="checkbox" value="Computer Networks"><span>CN</span></label>
+        </div>
+
+        <div class="skill-group">
+          <h4>Soft Skills</h4>
+          <label><input type="checkbox" value="Communication"><span>Communication</span></label>
+          <label><input type="checkbox" value="Teamwork"><span>Teamwork</span></label>
+          <label><input type="checkbox" value="Leadership"><span>Leadership</span></label>
+          <label><input type="checkbox" value="Time Management"><span>Time Management</span></label>
+        </div>
+
+      </div>
+
+      <h3>Experience</h3>
+      <div id="experienceContainer"></div>
+      <button type="button" class="add-btn" onclick="addExperience()">+ Add Experience</button>
+
+      <div class="form-actions">
+        <button type="reset" class="clear-btn">Clear Form</button>
+      </div>
+
+    </form>
+  </section>
+
+  <section class="preview-section">
+    <div class="preview-header">
+      <h2>Live Resume Preview</h2>
+      <button onclick="downloadPDF()">Download PDF</button>
+    </div>
+
+    <div class="resume" id="resumePreview">
+      <h1 id="previewName">Your Name</h1>
+      <p id="previewContact">Email | Phone</p>
+
+      <h3>Profile</h3>
+      <p id="previewSummary"></p>
+
+      <h3>Education</h3>
+      <ul id="previewEducation"></ul>
+
+      <h3>Skills</h3>
+      <ul id="previewSkills"></ul>
+
+      <h3>Experience</h3>
+      <ul id="previewExperience"></ul>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
